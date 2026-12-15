@@ -1,0 +1,93 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: reset (input port clocked by core)
+Endpoint: out_valid (output port clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.50000    0.50000 v input external delay
+   0.00000    0.50000 v reset (in)
+   0.05227    0.55227 ^ _11957_/ZN (INV_X1)
+   0.06697    0.61924 ^ _11958_/Z (BUF_X1)
+   0.06154    0.68079 ^ _12482_/Z (BUF_X1)
+   0.04810    0.72888 ^ _20380_/ZN (AND2_X1)
+   0.00000    0.72889 ^ out_valid (out)
+              0.72889   data arrival time
+
+  10.00000   10.00000   clock core (rise edge)
+   0.00000   10.00000   clock network delay (ideal)
+  -0.10000    9.90000   clock uncertainty
+   0.00000    9.90000   clock reconvergence pessimism
+  -0.50000    9.40000   output external delay
+              9.40000   data required time
+---------------------------------------------------------------
+              9.40000   data required time
+             -0.72889   data arrival time
+---------------------------------------------------------------
+              8.67111   slack (MET)
+
+
+Startpoint: _20397_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _20803_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ _20397_/CK (DFF_X1)
+   0.09411    0.09411 ^ _20397_/Q (DFF_X1)
+   0.05017    0.14429 ^ stage[1].unit_round/column[3].ks/_467_/Z (BUF_X1)
+   0.07016    0.21444 ^ stage[1].unit_round/column[3].ks/_481_/Z (BUF_X1)
+   0.07703    0.29148 ^ stage[1].unit_round/column[3].ks/_522_/Z (BUF_X1)
+   0.07767    0.36915 ^ stage[1].unit_round/column[3].ks/_539_/Z (BUF_X1)
+   0.02791    0.39706 v stage[1].unit_round/column[3].ks/_634_/ZN (AOI21_X1)
+   0.04418    0.44123 ^ stage[1].unit_round/column[3].ks/_739_/ZN (NOR2_X1)
+   0.01632    0.45756 v stage[1].unit_round/column[3].ks/_741_/ZN (AOI21_X1)
+   0.06029    0.51785 v stage[1].unit_round/column[3].ks/_742_/Z (MUX2_X1)
+   0.03720    0.55504 ^ stage[1].unit_round/column[3].ks/_754_/ZN (AOI22_X1)
+   0.02641    0.58146 v stage[1].unit_round/column[3].ks/_778_/ZN (OAI22_X1)
+   0.06054    0.64199 v stage[1].unit_round/_0697_/Z (XOR2_X1)
+   0.06264    0.70463 ^ stage[1].unit_round/_0698_/ZN (XNOR2_X1)
+   0.08323    0.78787 ^ stage[1].unit_round/_0790_/Z (XOR2_X1)
+   0.06159    0.84946 ^ stage[1].unit_round/_0851_/ZN (XNOR2_X1)
+   0.06787    0.91733 ^ stage[1].unit_round/_0883_/Z (XOR2_X1)
+   0.04618    0.96352 ^ stage[1].unit_round/_1479_/ZN (XNOR2_X1)
+   0.00967    0.97319 v _13060_/ZN (INV_X1)
+   0.02916    1.00235 ^ _13061_/ZN (OAI21_X1)
+   0.00001    1.00236 ^ _20803_/D (DFF_X1)
+              1.00236   data arrival time
+
+  10.00000   10.00000   clock core (rise edge)
+   0.00000   10.00000   clock network delay (ideal)
+  -0.10000    9.90000   clock uncertainty
+   0.00000    9.90000   clock reconvergence pessimism
+              9.90000 ^ _20803_/CK (DFF_X1)
+  -0.03405    9.86595   library setup time
+              9.86595   data required time
+---------------------------------------------------------------
+              9.86595   data required time
+             -1.00236   data arrival time
+---------------------------------------------------------------
+              8.86360   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           2.461468e-03 8.349206e-05 2.135305e-04 2.758490e-03  17.3%
+Combinational        6.864436e-03 3.555775e-03 2.788280e-03 1.320849e-02  82.7%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                9.325868e-03 3.639271e-03 3.001902e-03 1.596704e-02 100.0%
+                            58.4%        22.8%        18.8%

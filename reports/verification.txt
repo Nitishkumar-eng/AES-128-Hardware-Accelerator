@@ -1,0 +1,14 @@
+iterative RTL
+PASS reset discards pending and in-flight data
+PASS stream blocks=32 first_transfer=11 last_transfer=321 II=10
+PASS randomized blocks=1286 stalled_output_cycles=2349
+iterative mapped
+PASS reset discards pending and in-flight data
+PASS stream blocks=32 first_transfer=11 last_transfer=321 II=10
+pipelined RTL
+PASS reset discards pending and in-flight data
+PASS stream blocks=32 first_transfer=11 last_transfer=42 II=1
+PASS randomized blocks=1286 stalled_output_cycles=1152
+pipelined mapped
+PASS reset discards pending and in-flight data
+PASS stream blocks=32 first_transfer=11 last_transfer=42 II=1

@@ -1,0 +1,3 @@
+core,period_ns,area_um2,setup_slack_ns,reg_slack_ns,vectorless_mw,first_transfer,ii,steady_gbps
+iterative,10.0,14848.918,8.60413,8.80645,1.838808,11,10,1.28
+pipelined,10.0,134309.784,8.67111,8.8636,15.96704,11,1,12.8

@@ -1,0 +1,94 @@
+OpenSTA 2.0.17 GITDIR-NOT Copyright (c) 2019, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Startpoint: out_ready (input port clocked by core)
+Endpoint: in_ready (output port clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.50000    0.50000 v input external delay
+   0.00000    0.50000 v out_ready (in)
+   0.05010    0.55010 ^ _2092_/ZN (NOR2_X1)
+   0.02931    0.57941 ^ _2093_/ZN (OR2_X1)
+   0.04925    0.62866 ^ _2094_/Z (BUF_X1)
+   0.05923    0.68789 ^ _2104_/Z (BUF_X1)
+   0.07586    0.76376 ^ _2105_/Z (BUF_X1)
+   0.03211    0.79587 v _3777_/ZN (AOI21_X1)
+   0.00000    0.79587 v in_ready (out)
+              0.79587   data arrival time
+
+  10.00000   10.00000   clock core (rise edge)
+   0.00000   10.00000   clock network delay (ideal)
+  -0.10000    9.90000   clock uncertainty
+   0.00000    9.90000   clock reconvergence pessimism
+  -0.50000    9.40000   output external delay
+              9.40000   data required time
+---------------------------------------------------------------
+              9.40000   data required time
+             -0.79587   data arrival time
+---------------------------------------------------------------
+              8.60413   slack (MET)
+
+
+Startpoint: _3937_ (rising edge-triggered flip-flop clocked by core)
+Endpoint: _3817_ (rising edge-triggered flip-flop clocked by core)
+Path Group: core
+Path Type: max
+
+     Delay       Time   Description
+---------------------------------------------------------------
+   0.00000    0.00000   clock core (rise edge)
+   0.00000    0.00000   clock network delay (ideal)
+   0.00000    0.00000 ^ _3937_/CK (DFF_X1)
+   0.10712    0.10712 ^ _3937_/Q (DFF_X1)
+   0.07525    0.18237 ^ datapath/column[3].ks/_465_/Z (BUF_X1)
+   0.07219    0.25456 ^ datapath/column[3].ks/_478_/Z (BUF_X1)
+   0.07526    0.32982 ^ datapath/column[3].ks/_488_/Z (BUF_X1)
+   0.07735    0.40717 ^ datapath/column[3].ks/_544_/Z (BUF_X1)
+   0.03037    0.43754 v datapath/column[3].ks/_594_/ZN (AOI22_X1)
+   0.08297    0.52050 v datapath/column[3].ks/_683_/ZN (OR3_X1)
+   0.04856    0.56906 ^ datapath/column[3].ks/_684_/ZN (AOI22_X1)
+   0.02376    0.59282 v datapath/column[3].ks/_685_/ZN (OAI211_X1)
+   0.02815    0.62097 ^ datapath/column[3].ks/_707_/ZN (OAI21_X1)
+   0.05425    0.67522 ^ datapath/_0694_/Z (XOR2_X1)
+   0.05738    0.73260 ^ datapath/_0695_/ZN (XNOR2_X1)
+   0.08396    0.81656 ^ datapath/_0788_/Z (XOR2_X1)
+   0.06137    0.87793 ^ datapath/_0850_/ZN (XNOR2_X1)
+   0.06716    0.94509 ^ datapath/_0882_/Z (XOR2_X1)
+   0.05092    0.99601 ^ datapath/_1470_/ZN (XNOR2_X1)
+   0.02194    1.01795 v _2235_/ZN (OAI21_X1)
+   0.04100    1.05895 ^ _2237_/ZN (AOI21_X1)
+   0.00001    1.05895 ^ _3817_/D (DFF_X1)
+              1.05895   data arrival time
+
+  10.00000   10.00000   clock core (rise edge)
+   0.00000   10.00000   clock network delay (ideal)
+  -0.10000    9.90000   clock uncertainty
+   0.00000    9.90000   clock reconvergence pessimism
+              9.90000 ^ _3817_/CK (DFF_X1)
+  -0.03460    9.86540   library setup time
+              9.86540   data required time
+---------------------------------------------------------------
+              9.86540   data required time
+             -1.05895   data arrival time
+---------------------------------------------------------------
+              8.80645   slack (MET)
+
+
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power
+------------------------------------------------------------------------
+Sequential           3.621514e-04 1.322751e-05 3.140744e-05 4.067863e-04  22.1%
+Combinational        7.540028e-04 3.820319e-04 2.959922e-04 1.432027e-03  77.9%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.116153e-03 3.952600e-04 3.273954e-04 1.838808e-03 100.0%
+                            60.7%        21.5%        17.8%
