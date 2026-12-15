@@ -1,0 +1,37 @@
+name: AES architecture comparison
+on:
+  push:
+    paths: ['rtl/**','tb/**','physical/**','Makefile','.github/workflows/verify.yml']
+  workflow_dispatch:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Simulate both architectures, synthesize and replay mapped cells
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project debian:trixie bash -ec '
+            apt-get update
+            apt-get install -y make curl ca-certificates python3-cryptography iverilog yosys=0.52-2 opensta
+            python3 tb/sbox.py
+            make gate'
+          sudo chown -R "$(id -u):$(id -g)" build
+          git diff --exit-code rtl/sbox.sv
+      - name: Estimate power from gate activity
+        run: bash physical/power.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AES-comparison
+          path: |
+            build/*.test
+            build/*.log
+            build/*.power
+            build/*.rpt
+            build/*.csv
+            build/iterative.vcd
+            build/pipelined.vcd
