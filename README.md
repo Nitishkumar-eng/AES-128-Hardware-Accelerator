@@ -1,11 +1,13 @@
-# AES-128 hardware accelerator
+# ![AES-128 hardware accelerator · 10 vs 1 cycles/block in stream](docs/overview.svg)
 
-[![AES architecture comparison](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/actions/workflows/verify.yml/badge.svg)](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/actions/workflows/verify.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE)
+[![AES architecture comparison](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/actions/workflows/verify.yml/badge.svg)](https://github.com/Nitishkumar-eng/AES-128-Hardware-Accelerator/actions/workflows/verify.yml) [![MIT](https://img.shields.io/badge/license-MIT-087f70)](LICENSE)
+
+**[Compare steady-state throughput and mapped area](#power-performance-and-area)**  
+[Architecture](#how-the-architectures-differ) · [Run locally](#reproduce) · [Engineering portfolio](https://github.com/Nitishkumar-eng)
 
 Two synthesizable SystemVerilog encryptors share the same AES round, S-box and on-the-fly key expansion. Both sample a 128-bit key with every 128-bit plaintext block. The experiment changes how much hardware executes the ten rounds concurrently.
 
-**At 100 MHz, the pipeline delivers 12.8 Gbit/s versus 1.28 Gbit/s for the iterative core.** Both transfer the first ciphertext at edge 11 when the first input transfers at edge 0. The pipeline spends 9.05× the mapped cell area to overlap independent blocks. A single isolated block sees no latency benefit.
+**At an assumed 100 MHz, the pipeline delivers 12.8 Gbit/s versus 1.28 Gbit/s for the iterative core.** Both transfer the first ciphertext at edge 11 when the first input transfers at edge 0. The pipeline spends 9.05× the mapped cell area to overlap independent blocks. A single isolated block sees no latency benefit.
 
 [Iterative RTL](rtl/iterative.sv) · [Pipeline RTL](rtl/pipelined.sv) · [Shared round](rtl/round.sv) · [Testbench](tb/test.sv) · [PPA CSV](reports/ppa.csv)
 
